@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <radialGradient id="neb1" cx="65%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#f97316" stop-opacity="0.45"/>
+      <stop offset="45%" stop-color="#f43f5e" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#050507" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="neb2" cx="25%" cy="75%" r="50%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#050507" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hull" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#27272a"/>
+      <stop offset="50%" stop-color="#18181b"/>
+      <stop offset="100%" stop-color="#09090b"/>
+    </linearGradient>
+    <linearGradient id="wing" x1="0" y1="0" x2="1" y2="0.6">
+      <stop offset="0%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#f43f5e"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="800" height="450" fill="#07070b"/>
+  <rect width="800" height="450" fill="url(#neb1)"/>
+  <rect width="800" height="450" fill="url(#neb2)"/>
+
+  <!-- Stars -->
+  <g fill="#fafafa" opacity="0.65">
+    <circle cx="90" cy="60" r="1.5"/><circle cx="170" cy="120" r="1"/><circle cx="240" cy="45" r="1.8"/>
+    <circle cx="340" cy="95" r="1.2"/><circle cx="490" cy="55" r="1.5"/><circle cx="620" cy="80" r="1.2"/>
+    <circle cx="710" cy="140" r="2"/><circle cx="745" cy="55" r="1"/><circle cx="130" cy="310" r="1.4"/>
+    <circle cx="660" cy="340" r="1.6"/><circle cx="520" cy="390" r="1.2"/><circle cx="80" cy="390" r="1"/>
+  </g>
+
+  <!-- HUD Target Reticle -->
+  <g stroke="#fbbf24" stroke-opacity="0.22" stroke-width="1.2">
+    <circle cx="545" cy="180" r="115" stroke-dasharray="6 6"/>
+    <circle cx="545" cy="180" r="78"/>
+    <line x1="545" y1="50" x2="545" y2="90"/>
+    <line x1="545" y1="270" x2="545" y2="310"/>
+    <line x1="415" y1="180" x2="455" y2="180"/>
+    <line x1="635" y1="180" x2="675" y2="180"/>
+  </g>
+
+  <!-- Asteroids -->
+  <polygon points="145,145 180,130 205,155 190,190 150,185" fill="#18181b" stroke="#f97316" stroke-opacity="0.35" stroke-width="1.5"/>
+  <polygon points="665,270 700,255 720,285 695,315 660,300" fill="#18181b" stroke="#f43f5e" stroke-opacity="0.35" stroke-width="1.5"/>
+
+  <!-- Laser Bolts -->
+  <g filter="url(#glow)" stroke-linecap="round">
+    <line x1="485" y1="205" x2="670" y2="95" stroke="url(#beam)" stroke-width="4"/>
+    <line x1="515" y1="245" x2="700" y2="135" stroke="url(#beam)" stroke-width="4"/>
+  </g>
+
+  <!-- Thruster Flames -->
+  <g filter="url(#glow)">
+    <polygon points="275,278 190,322 252,255" fill="#fbbf24" opacity="0.9"/>
+    <polygon points="295,302 225,355 275,282" fill="#f97316" opacity="0.85"/>
+  </g>
+
+  <!-- Starfighter -->
+  <g transform="translate(390, 235) rotate(-26)">
+    <!-- Wings -->
+    <polygon points="-95,55 45,-12 75,8 -75,78" fill="url(#hull)" stroke="#3f3f46" stroke-width="1.5"/>
+    <polygon points="-95,-55 45,12 75,-8 -75,-78" fill="url(#hull)" stroke="#3f3f46" stroke-width="1.5"/>
+    <!-- Wing Accent Stripes -->
+    <polygon points="-60,48 35,2 45,10 -50,58" fill="url(#wing)" opacity="0.9"/>
+    <polygon points="-60,-48 35,-2 45,-10 -50,-58" fill="url(#wing)" opacity="0.9"/>
+    <!-- Fuselage -->
+    <polygon points="-105,0 -35,-24 115,0 -35,24" fill="url(#hull)" stroke="#f97316" stroke-opacity="0.55" stroke-width="1.5"/>
+    <!-- Cockpit Canopy -->
+    <ellipse cx="22" cy="0" rx="34" ry="10" fill="#fbbf24" fill-opacity="0.85" filter="url(#glow)"/>
+    <ellipse cx="26" cy="-2" rx="22" ry="5" fill="#fffbeb" fill-opacity="0.7"/>
+  </g>
+</svg>

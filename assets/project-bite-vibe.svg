@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <radialGradient id="spot" cx="55%" cy="48%" r="55%">
+      <stop offset="0%" stop-color="#f97316" stop-opacity="0.42"/>
+      <stop offset="50%" stop-color="#fbbf24" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#07070b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bunTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="patty" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#451a03"/>
+      <stop offset="50%" stop-color="#78350f"/>
+      <stop offset="100%" stop-color="#451a03"/>
+    </linearGradient>
+    <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#f43f5e" stop-opacity="0.2"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="10" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="800" height="450" fill="#07070b"/>
+  <rect width="800" height="450" fill="url(#spot)"/>
+
+  <!-- 3D Orbiting UI Rings -->
+  <ellipse cx="430" cy="245" rx="220" ry="68" transform="rotate(-12 430 245)" stroke="url(#ringGrad)" stroke-width="1.6"/>
+  <ellipse cx="430" cy="245" rx="175" ry="52" transform="rotate(8 430 245)" stroke="#f97316" stroke-opacity="0.25" stroke-dasharray="5 6" stroke-width="1.2"/>
+
+  <!-- 3D Stylized Burger -->
+  <g transform="translate(430, 225)">
+    <!-- Shadow -->
+    <ellipse cx="0" cy="115" rx="115" ry="18" fill="#000" opacity="0.6" filter="url(#glow)"/>
+    <!-- Bottom Bun -->
+    <path d="M-98,55 C-98,82 98,82 98,55 L98,42 L-98,42 Z" fill="url(#bunTop)"/>
+    <!-- Patty -->
+    <rect x="-106" y="16" width="212" height="30" rx="15" fill="url(#patty)"/>
+    <!-- Melting Cheese -->
+    <path d="M-104,12 L104,12 L92,28 L55,18 L20,38 L-15,18 L-58,34 L-95,20 Z" fill="#fbbf24" filter="url(#glow)"/>
+    <!-- Tomato / Sauce Accent -->
+    <rect x="-94" y="0" width="188" height="14" rx="7" fill="#f43f5e"/>
+    <!-- Lettuce Wave -->
+    <path d="M-108,-6 Q-80,-20 -52,-6 T4,-6 T60,-6 T108,-6 Q96,6 68,2 T12,2 T-44,2 T-108,-6 Z" fill="#22c55e" opacity="0.88"/>
+    <!-- Top Bun -->
+    <path d="M-98,-12 C-98,-92 98,-92 98,-12 Z" fill="url(#bunTop)"/>
+    <!-- Sesame Seeds -->
+    <g fill="#fef3c7" opacity="0.9">
+      <ellipse cx="-38" cy="-52" rx="6" ry="3" transform="rotate(-20 -38 -52)"/>
+      <ellipse cx="5" cy="-64" rx="6" ry="3" transform="rotate(15 5 -64)"/>
+      <ellipse cx="46" cy="-48" rx="6" ry="3" transform="rotate(28 46 -48)"/>
+      <ellipse cx="-12" cy="-38" rx="5.5" ry="2.8" transform="rotate(-8 -12 -38)"/>
+      <ellipse cx="26" cy="-32" rx="5.5" ry="2.8" transform="rotate(18 26 -32)"/>
+    </g>
+  </g>
+
+  <!-- Floating Glass UI Card -->
+  <g transform="translate(125, 110)">
+    <rect width="155" height="72" rx="16" fill="#121218" fill-opacity="0.85" stroke="#fbbf24" stroke-opacity="0.35"/>
+    <circle cx="28" cy="36" r="14" fill="#f97316" fill-opacity="0.22" stroke="#f97316"/>
+    <path d="M24 36l3 3 6-6" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="54" y="24" width="76" height="8" rx="4" fill="#fafafa" fill-opacity="0.8"/>
+    <rect x="54" y="40" width="52" height="6" rx="3" fill="#fbbf24" fill-opacity="0.7"/>
+  </g>
+</svg>
