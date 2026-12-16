@@ -148,6 +148,308 @@
   </div>
   <div id="cursorGlow" aria-hidden="true"></div>
   <div id="scrollProgress" aria-hidden="true"></div>
+  <!-- ================= HEADER ================= -->
+  <header id="header" class="fixed inset-x-0 top-0 z-[100]">
+    <div
+      class="nav-shell glass mx-auto mt-4 flex w-[min(1160px,94%)] items-center justify-between rounded-full px-3 py-2 sm:px-5">
+      <a href="#hero" class="flex items-center gap-2.5 font-display text-lg font-extrabold tracking-tight"
+        aria-label="Dananjana Dewmini — home">
+        <span
+          class="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-brand-1 to-brand-2 text-sm text-white shadow-lg shadow-brand-1/40">DD</span>
+        <span class="hidden sm:inline">Dananjana Dewmini<span class="text-brand-2">.</span></span>
+      </a>
+
+      <nav class="hidden items-center gap-1 md:flex" aria-label="Primary">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#process" class="nav-link">Workflow</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <div
+          class="mr-1 hidden items-center gap-2 rounded-full border border-line/10 bg-line/5 px-3 py-1.5 text-xs text-muted lg:flex"
+          title="Local time in Sri Lanka">
+          <span class="pulse-dot"></span>
+          <span class="font-mono" id="liveClock">--:--</span>
+        </div>
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle light / dark theme">
+          <svg class="icon" id="themeIcon">
+            <use href="#i-sun"></use>
+          </svg>
+        </button>
+        <a href="#contact" class="btn btn-primary btn-sm hidden sm:inline-flex">Hire me</a>
+        <button id="menuToggle" class="icon-btn md:!hidden" type="button" aria-label="Open menu" aria-expanded="false"
+          aria-controls="mobileDrawer">
+          <span class="burger" id="burger"><span></span><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <a href="#about" class="mobile-link" style="--i:0">About</a>
+    <a href="#skills" class="mobile-link" style="--i:1">Skills</a>
+    <a href="#projects" class="mobile-link" style="--i:2">Projects</a>
+    <a href="#process" class="mobile-link" style="--i:3">Workflow</a>
+    <a href="#contact" class="mobile-link" style="--i:4">Contact</a>
+    <button type="button" class="btn btn-primary mt-6 open-cv-btn" style="--i:5"><svg class="icon">
+        <use href="#i-file"></use>
+      </svg> View Resume</button>
+  </div>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section id="hero" class="relative flex min-h-screen items-center overflow-hidden pb-20 pt-32">
+      <canvas id="particles" aria-hidden="true"></canvas>
+
+      <div class="relative z-10 mx-auto grid w-[min(1160px,92%)] items-center gap-14 lg:grid-cols-[1.15fr_0.85fr]">
+        <!-- Left -->
+        <div>
+          <div
+            class="reveal glass inline-flex items-center gap-2.5 rounded-full px-4 py-2 text-xs font-medium sm:text-sm"
+            style="--d:100ms">
+            <span class="pulse-dot"></span>
+            Open to Software Engineering Internships
+          </div>
+
+          <h1
+            class="mt-7 font-display text-[2.6rem] font-extrabold leading-[1.05] tracking-tight sm:text-6xl lg:text-[4.4rem]">
+            <span class="reveal block" style="--d:250ms">Hi, I’m</span>
+            <span class="reveal gradient-text block pb-1" style="--d:400ms">Dananjana Dewmini</span>
+          </h1>
+
+          <p class="reveal mt-5 min-h-[2.2rem] font-display text-xl font-semibold text-fg/90 sm:text-2xl"
+            style="--d:550ms">
+            Interested in <span id="typed" class="cursor-blink text-brand-2"></span>
+          </p>
+
+          <p class="reveal mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg" style="--d:700ms">
+            BSc (Hons) Software Engineering undergraduate at <strong class="text-fg">BCI Campus, Sri Lanka</strong>.
+            I craft responsive web apps, cross-platform Flutter apps and immersive 3D experiences that turn ideas into
+            polished, working software.
+          </p>
+
+          <div class="reveal mt-9 flex flex-wrap items-center gap-3" style="--d:850ms">
+            <a href="#projects" class="btn btn-primary" data-magnetic>View my work <svg class="icon">
+                <use href="#i-arrow"></use>
+              </svg></a>
+            <button type="button" class="btn btn-outline open-cv-btn" data-magnetic><svg class="icon">
+                <use href="#i-file"></use>
+              </svg> Resume / CV</button>
+            <a href="https://github.com/dananjanadewmini801-alt" target="_blank" rel="noopener noreferrer"
+              class="icon-btn !h-12 !w-12" aria-label="GitHub profile"><svg class="icon">
+                <use href="#i-github"></use>
+              </svg></a>
+            <a href="https://www.linkedin.com/in/dananjana-dewmini-2b8233325" target="_blank" rel="noopener noreferrer"
+              class="icon-btn !h-12 !w-12" aria-label="LinkedIn profile"><svg class="icon">
+                <use href="#i-linkedin"></use>
+              </svg></a>
+          </div>
+
+          <div class="reveal mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted" style="--d:1000ms">
+            <span class="inline-flex items-center gap-2"><svg class="icon text-brand-2">
+                <use href="#i-pin"></use>
+              </svg> Giriulla, Sri Lanka</span>
+            <span class="inline-flex items-center gap-2"><svg class="icon text-brand-1">
+                <use href="#i-mail"></use>
+              </svg> Available for remote &amp; on-site</span>
+          </div>
+        </div>
+
+        <!-- Right: cut-out portrait with animated backdrop -->
+        <div class="reveal hero-stage relative isolate mx-auto w-full max-w-[460px]" data-reveal="right" style="--d:500ms">
+          <!-- animated backdrop -->
+          <div class="stage-orb" aria-hidden="true"></div>
+          <div class="stage-ring ring-1" aria-hidden="true"></div>
+          <div class="stage-ring ring-2" aria-hidden="true"><span></span></div>
+          <span class="stage-dot d1" aria-hidden="true"></span>
+          <span class="stage-dot d2" aria-hidden="true"></span>
+          <span class="stage-dot d3" aria-hidden="true"></span>
+
+          <!-- cut-out portrait -->
+          <figure class="portrait" id="photoFrame" data-tilt-self>
+            <img src="assets/profile-cutout.png" alt="Portrait of Dananjana Dewmini" width="571" height="1018" fetchpriority="high" decoding="async" />
+          </figure>
+
+          <!-- floating UI -->
+          <div class="glass float-chip left-0 top-[6%] z-20 text-xs sm:-left-6" style="--fd:0s"><span class="pulse-dot"></span> Open to internships</div>
+          <div class="float-chip glass -left-3 top-[34%] z-20 text-brand-2 sm:-left-14" style="--fd:1.2s">⚛ React</div>
+          <div class="float-chip glass -right-2 top-[14%] z-20 text-brand-3 sm:-right-10" style="--fd:2s">◆ Flutter</div>
+          <div class="float-chip glass -right-3 top-[48%] z-20 text-brand-1 sm:-right-14" style="--fd:2.8s">▲ Three.js</div>
+          <div class="float-chip glass -right-2 bottom-[16%] z-20 text-brand-2 sm:-right-10" style="--fd:3.4s">☕ Spring Boot</div>
+
+          <!-- compact code card -->
+          <div class="glass absolute bottom-2 left-0 z-30 w-[260px] rounded-2xl px-4 py-3 font-mono text-[0.72rem] leading-6 shadow-2xl sm:-left-12" style="animation: floaty 7s ease-in-out infinite; animation-delay:.6s" aria-hidden="true">
+            <div class="code-line" style="--i:0"><span class="tk-k">const</span> <span class="tk-v">me</span> = {</div>
+            <div class="code-line ind" style="--i:1"><span class="tk-p">role</span>: <span class="tk-s">"Software&nbsp;Engineer"</span>,</div>
+            <div class="code-line ind" style="--i:2"><span class="tk-p">openToWork</span>: <span class="tk-b">true</span></div>
+            <div class="code-line" style="--i:3">};</div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#about"
+        class="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-xs text-muted sm:flex"
+        aria-label="Scroll to about section">
+        <span class="scroll-hint"></span>
+      </a>
+    </section>
+
+    <!-- Marquee -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>FULL-STACK WEB</span><span class="star">✦</span><span>FLUTTER MOBILE APPS</span><span
+            class="star">✦</span>
+          <span>THREE.JS 3D</span><span class="star">✦</span><span>SPRING BOOT</span><span class="star">✦</span>
+          <span>TAILWIND CSS</span><span class="star">✦</span><span>UI/UX IN FIGMA</span><span class="star">✦</span>
+          <span>MYSQL &amp; FIREBASE</span><span class="star">✦</span>
+        </div>
+        <div class="marquee-group">
+          <span>FULL-STACK WEB</span><span class="star">✦</span><span>FLUTTER MOBILE APPS</span><span
+            class="star">✦</span>
+          <span>THREE.JS 3D</span><span class="star">✦</span><span>SPRING BOOT</span><span class="star">✦</span>
+          <span>TAILWIND CSS</span><span class="star">✦</span><span>UI/UX IN FIGMA</span><span class="star">✦</span>
+          <span>MYSQL &amp; FIREBASE</span><span class="star">✦</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= ABOUT ================= -->
+    <section id="about" class="mx-auto w-[min(1160px,92%)] py-24 sm:py-32">
+      <div class="reveal mb-14 max-w-3xl">
+        <span class="kicker">01 — About</span>
+        <h2 class="mt-4 font-display text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl">
+          Engineering with <span class="gradient-text">precision</span>, curiosity &amp; creative craft.
+        </h2>
+      </div>
+
+      <div class="grid gap-5 md:grid-cols-12">
+        <!-- Bio -->
+        <article class="card spotlight reveal p-7 md:col-span-7 sm:p-9" data-spot>
+          <h3 class="font-display text-xl font-bold">Who I am</h3>
+          <p class="mt-4 leading-relaxed text-muted">
+            I’m <strong class="text-fg">Dananjana Dewmini</strong>, a Software Engineering undergraduate at <strong
+              class="text-fg">BCI Campus, Negombo</strong>, based in Giriulla, Sri Lanka.
+            From a 20-level 3D space game in Three.js to a real-time Flutter blood-donation app and Spring Boot
+            enterprise modules, I love solving problems across the entire stack.
+          </p>
+          <p class="mt-4 leading-relaxed text-muted">
+            Beyond code, I’m an active member of the <strong class="text-fg">BCI Coding Club</strong> and <strong
+              class="text-fg">BCI Leo Club</strong>, collaborating with peers on team projects, hackathons and community
+            service.
+          </p>
+          <div class="mt-6 flex flex-wrap gap-2">
+            <span class="chip">🌐 English</span><span class="chip">🌐 Sinhala</span><span class="chip">🌐 Tamil</span>
+          </div>
+        </article>
+
+        <!-- Stats -->
+        <article class="card spotlight reveal flex flex-col justify-between gap-6 p-7 md:col-span-5 sm:p-9"
+          data-reveal="right" style="--d:120ms" data-spot>
+          <div class="grid grid-cols-3 gap-4 text-center">
+            <div>
+              <div class="font-display text-4xl font-extrabold gradient-text" data-count="5" data-suffix="+">0</div>
+              <div class="mt-1 text-xs text-muted">Projects built</div>
+            </div>
+            <div>
+              <div class="font-display text-4xl font-extrabold gradient-text" data-count="6">0</div>
+              <div class="mt-1 text-xs text-muted">GitHub repos</div>
+            </div>
+            <div>
+              <div class="font-display text-4xl font-extrabold gradient-text" data-count="3">0</div>
+              <div class="mt-1 text-xs text-muted">Languages spoken</div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary open-cv-btn w-full"><svg class="icon">
+              <use href="#i-file"></use>
+            </svg> Open full resume</button>
+        </article>
+
+        <!-- Education timeline -->
+        <article class="card spotlight reveal p-7 md:col-span-7 sm:p-9" data-spot>
+          <h3 class="font-display text-xl font-bold">Education &amp; certifications</h3>
+          <div class="timeline mt-6" id="timeline">
+            <span class="timeline-fill" id="timelineFill"></span>
+            <div class="timeline-item">
+              <span class="font-mono text-xs font-medium text-brand-2">PRESENT</span>
+              <h4 class="font-semibold">BSc (Hons) in Software Engineering</h4>
+              <p class="text-sm text-muted">BCI Campus, Negombo, Sri Lanka</p>
+            </div>
+            <div class="timeline-item">
+              <span class="font-mono text-xs font-medium text-brand-2">PRESENT</span>
+              <h4 class="font-semibold">One Month Full Stack Web Development Internship</h4>
+              <p class="text-sm text-muted">DATHEON</p>
+            </div>
+            <div class="timeline-item">
+              <span class="font-mono text-xs font-medium text-brand-2">2026</span>
+              <h4 class="font-semibold">Basics of UI UX Strategy — Certification</h4>
+              <p class="text-sm text-muted">Uniathena</p>
+            </div>
+            <div class="timeline-item">
+              <span class="font-mono text-xs font-medium text-brand-2">2025</span>
+              <h4 class="font-semibold">Python for Beginners — Certification</h4>
+              <p class="text-sm text-muted">University of Moratuwa</p>
+            </div>
+            <div class="timeline-item">
+              <span class="font-mono text-xs font-medium text-brand-2">2023 – 2024</span>
+              <h4 class="font-semibold">Diploma in Computer Based Languages</h4>
+              <p class="text-sm text-muted">Wayamba IT Campus, Kurunegala</p>
+            </div>
+            <div class="timeline-item">
+              <span class="font-mono text-xs font-medium text-brand-2">2023</span>
+              <h4 class="font-semibold">SLTCA D-Tec Course &amp; G.C.E. A/L</h4>
+              <p class="text-sm text-muted">Software Technology, Graphic &amp; Video Editing · Wickramashila M.M.V.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Leadership -->
+        <article class="card spotlight reveal p-7 md:col-span-5 sm:p-9" data-reveal="right" style="--d:120ms" data-spot>
+          <h3 class="font-display text-xl font-bold">Leadership &amp; campus life</h3>
+          <ul class="mt-6 space-y-4">
+            <li class="rounded-2xl border border-line/10 bg-line/5 p-4">
+              <div class="flex items-center gap-3">
+                <span class="grid h-10 w-10 place-items-center rounded-xl bg-brand-1/15 text-lg">💻</span>
+                <strong>Member — BCI Coding Club</strong>
+              </div>
+              <p class="mt-2 text-sm text-muted">Collaborative coding sessions, peer code reviews and project showcases.
+              </p>
+            </li>
+            <li class="rounded-2xl border border-line/10 bg-line/5 p-4">
+              <div class="flex items-center gap-3">
+                <span class="grid h-10 w-10 place-items-center rounded-xl bg-brand-2/15 text-lg">🦁</span>
+                <strong>Member — BCI Leo Club</strong>
+              </div>
+              <p class="mt-2 text-sm text-muted">Community service, event coordination and team leadership.</p>
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= SKILLS ================= -->
+    <section id="skills" class="mx-auto w-[min(1160px,92%)] py-24 sm:py-32">
+      <div class="mb-12 flex flex-wrap items-end justify-between gap-6">
+        <div class="reveal max-w-2xl">
+          <span class="kicker">02 — Tech arsenal</span>
+          <h2 class="mt-4 font-display text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl">Tools &amp;
+            <span class="gradient-text">technologies</span> I work with.
+          </h2>
+        </div>
+        <div class="reveal flex flex-wrap gap-2" role="tablist" aria-label="Filter skills" style="--d:100ms">
+          <button class="filter-btn active" data-skill-filter="all">All</button>
+          <button class="filter-btn" data-skill-filter="languages">Languages</button>
+          <button class="filter-btn" data-skill-filter="frameworks">Frameworks &amp; 3D</button>
+          <button class="filter-btn" data-skill-filter="backend">Data &amp; API</button>
+          <button class="filter-btn" data-skill-filter="tools">Design &amp; Tools</button>
+        </div>
+      </div>
+      <div id="skillsGrid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </section>
 
 </body>
 </html>
