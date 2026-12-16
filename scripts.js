@@ -108,7 +108,7 @@ const skillsData = [
   { name: "Python", mono: "Py", cat: "languages", type: "Language", desc: "Scripting, desktop GUI, data visualization", c: ["#f59e0b", "#fbbf24"] },
   { name: "Dart", mono: "Dt", cat: "languages", type: "Language", desc: "Cross-platform mobile app architecture", c: ["#f97316", "#f43f5e"] },
   { name: "C++", mono: "C+", cat: "languages", type: "Language", desc: "Core algorithms & data structures", c: ["#ea580c", "#fbbf24"] },
-  { name: "HTML5 & CSS3", mono: "</>", cat: "languages", type: "Markup & Style", desc: "Semantic, accessible, responsive UI", c: ["#f97316", "#fb7185"] },
+  { name: "HTML5 & CSS3", mono: "&lt;/&gt;", cat: "languages", type: "Markup & Style", desc: "Semantic, accessible, responsive UI", c: ["#f97316", "#fb7185"] },
   // Frameworks
   { name: "Tailwind CSS", mono: "Tw", cat: "frameworks", type: "CSS Framework", desc: "Utility-first design systems & theming", c: ["#fbbf24", "#f97316"] },
   { name: "Flutter & Riverpod", mono: "Fl", cat: "frameworks", type: "Framework", desc: "State management, real-time UI, maps", c: ["#f97316", "#f43f5e"] },
@@ -470,30 +470,51 @@ function initParticles() {
 /* ---------------------------------------------------------
    10. SKILLS
    --------------------------------------------------------- */
-function renderSkills() {
-  const grid = $("#skillsGrid");
-  grid.innerHTML = skillsData.map((s, i) => `
-    <article class="card spotlight skill-card reveal p-5" data-cat="${s.cat}" style="--d:${(i % 6) * 70}ms">
-      <div class="flex items-start gap-4">
-        <div class="mono-tile" style="--c1:${s.c[0]};--c2:${s.c[1]}">${s.mono}</div>
-        <div class="min-w-0">
-          <span class="font-mono text-[0.68rem] uppercase tracking-widest text-brand-2">${s.type}</span>
-          <h3 class="mt-0.5 font-display text-base font-bold">${s.name}</h3>
-          <p class="mt-1 text-sm text-muted">${s.desc}</p>
-        </div>
-      </div>
-    </article>`).join("");
-  observeReveals(grid);
+const skillGroups = [
+  { id: "languages", label: "01 // Languages" },
+  { id: "frameworks", label: "02 // Frameworks & 3D" },
+  { id: "backend", label: "03 // Databases & APIs" },
+  { id: "tools", label: "04 // Design & Tooling" }
+];
 
+function renderSkills(filter = "all", animate = false) {
+  const grid = $("#skillsGrid");
+  const groups = filter === "all" ? skillGroups : skillGroups.filter((g) => g.id === filter);
+
+  grid.innerHTML = groups.map((g) => {
+    const items = skillsData.filter((s) => s.cat === g.id);
+    return `
+      <div class="skill-group">
+        <div class="mb-5 flex items-center gap-4">
+          <span class="font-mono text-xs font-medium uppercase tracking-[0.16em] text-brand-2">${g.label}</span>
+          <span class="h-px flex-1 bg-line/10"></span>
+          <span class="font-mono text-[0.7rem] text-muted">${items.length}</span>
+        </div>
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          ${items.map((s, i) => `
+            <article class="card spotlight skill-card ${animate ? "pop" : "reveal"} p-5" ${animate ? "" : 'data-reveal="zoom"'} data-cat="${s.cat}" style="--d:${i * 75}ms">
+              <div class="flex items-start gap-4">
+                <div class="mono-tile" style="--c1:${s.c[0]};--c2:${s.c[1]}">${s.mono}</div>
+                <div class="min-w-0">
+                  <span class="font-mono text-[0.68rem] uppercase tracking-widest text-brand-2">${s.type}</span>
+                  <h3 class="mt-0.5 font-display text-base font-bold">${s.name}</h3>
+                  <p class="mt-1 text-sm text-muted">${s.desc}</p>
+                </div>
+              </div>
+            </article>`).join("")}
+        </div>
+      </div>`;
+  }).join("");
+
+  if (!animate) observeReveals(grid);
+}
+
+function initSkills() {
+  renderSkills("all", false);
   const buttons = $$("[data-skill-filter]");
   buttons.forEach((btn) => btn.addEventListener("click", () => {
     buttons.forEach((b) => b.classList.toggle("active", b === btn));
-    const cat = btn.dataset.skillFilter;
-    $$(".skill-card", grid).forEach((card) => {
-      const show = cat === "all" || card.dataset.cat === cat;
-      if (show) { card.style.display = ""; requestAnimationFrame(() => card.classList.remove("out")); }
-      else { card.classList.add("out"); setTimeout(() => card.classList.contains("out") && (card.style.display = "none"), 380); }
-    });
+    renderSkills(btn.dataset.skillFilter, true);
   }));
 }
 
@@ -695,16 +716,10 @@ function initCustomCursor() {
   window.addEventListener("mouseup", () => ring.classList.remove("press"));
 
   document.addEventListener("mouseover", (e) => {
-    const t = e.target.closest?.("a, button, [data-tilt], .filter-btn, input, textarea, select");
-    ring.classList.remove("hover", "view", "text");
-    label.textContent = "";
+    const t = e.target.closest?.("a, button, .filter-btn, input, textarea, select");
+    ring.classList.remove("hover", "text");
     if (!t) return;
     if (t.matches("input, textarea, select")) { ring.classList.add("text"); return; }
-    if (t.matches("[data-tilt]") && !e.target.closest("a, button")) {
-      ring.classList.add("view");
-      label.textContent = "View";
-      return;
-    }
     ring.classList.add("hover");
   });
 
@@ -757,7 +772,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initHeader();
   initClock();
   initReveal();       // must run before render* so dynamic cards get observed
-  renderSkills();
+  initSkills();
   initProjects();
   initModals();
   initContact();
