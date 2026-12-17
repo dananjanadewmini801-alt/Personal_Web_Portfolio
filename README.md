@@ -9,9 +9,6 @@
 </p>
 
 A modern, responsive personal developer portfolio built for **Dananjana Dewmini** — BSc (Hons) Software Engineering undergraduate at **BCI Campus, Sri Lanka**, focused on **Front-End, Full-Stack Web, and Mobile Application Development**.
-
-> **Live Site:** *Add your Vercel or GitHub Pages URL here*
-
 ---
 
 ## Highlights & Features
